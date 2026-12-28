@@ -7,7 +7,7 @@ const form = (o: Record<string, string | string[]>) => {
 	return f;
 };
 const event = {
-	title: 'Buka Bersama', group: 'berbagi', summary: 'Buka bersama warga.', start: '2027-02-21', end: '', altDate: '',
+	title: 'Buka Bersama', group: 'berbagi', summary: 'Buka bersama warga.', detail: '', start: '2027-02-21', end: '', altDate: '',
 	time: 'Pukul 17.30 WIB', startTime: '17:30', endTime: '19:00', place: 'Masjid', audience: 'Warga', pending: '',
 	contactLabel: '', contactMessage: '', published: 'on'
 };
@@ -26,6 +26,7 @@ describe('formulir kegiatan', () => {
 	it.each([
 		[{ title: ' ' }, ['title']],
 		[{ title: 'x'.repeat(81) }, ['title']],
+		[{ detail: 'x'.repeat(2001) }, ['detail']],
 		[{ group: 'constructor' }, ['group']],
 		[{ start: '2027-02-30' }, ['start']],
 		[{ start: '0207-02-21' }, ['start']],
@@ -40,6 +41,10 @@ describe('formulir kegiatan', () => {
 		[{ contactLabel: 'Tanya' }, ['contactMessage']],
 		[{ contactMessage: 'Halo' }, ['contactLabel']]
 	])('menolak %o', (patch, keys) => expect(errs(parseEvent(form({ ...event, ...patch })))).toEqual(keys));
+	it('penjelasan lengkap boleh kosong dan menyimpan baris baru', () => {
+		expect(parseEvent(form(event))).toMatchObject({ ok: true, value: { detail: '' } });
+		expect(parseEvent(form({ ...event, detail: ' 16.30 Kajian\r\n17.45 Berbuka ' }))).toMatchObject({ ok: true, value: { detail: '16.30 Kajian\n17.45 Berbuka' } });
+	});
 	it('slug aman untuk alamat', () => {
 		expect(slug('I’tikaf & Sahur!')).toBe('i-tikaf-sahur');
 		expect(slug('رمضان')).toBe('kegiatan');

@@ -3,6 +3,9 @@
 	import { asset } from '$app/paths';
 	import Icon, { type IconName } from './Icon.svelte';
 
+	/** Awalan tautan ke bagian halaman utama: '' di halaman utama, '/' di halaman lain. */
+	let { home = '' }: { home?: '' | '/' } = $props();
+
 	const links: { href: string; label: string; icon: IconName }[] = [
 		{ href: '#hari-ini', label: 'Hari ini', icon: 'hari' },
 		{ href: '#kegiatan', label: 'Kegiatan', icon: 'kegiatan' },
@@ -32,12 +35,12 @@
 
 <header class="gelap jangan-cetak">
 	<div class="lebar">
-		<a class="merek" href="#atas">
+		<a class="merek" href="{home}#atas">
 			<img src={asset('logo-dkm.png')} alt="" width="48" height="48" />
 			<span>Ramadhan <span class="nw">OGP & Chiba</span></span>
 		</a>
 		<nav class="atas" aria-label="Menu utama">
-			{#each links as l (l.href)}<a href={l.href}>{l.label}</a>{/each}
+			{#each links as l (l.href)}<a href="{home}{l.href}">{l.label}</a>{/each}
 		</nav>
 		<button type="button" class="teks" onclick={cycle}>
 			<span aria-hidden="true">Aa</span>
@@ -48,7 +51,7 @@
 
 <nav class="bawah gelap jangan-cetak" aria-label="Menu cepat">
 	{#each links.slice(0, 4) as l (l.href)}
-		<a href={l.href}><Icon name={l.icon} />{l.label}</a>
+		<a href="{home}{l.href}"><Icon name={l.icon} />{l.label}</a>
 	{/each}
 </nav>
 

@@ -5,7 +5,7 @@ import { defaultEvents as events } from '../src/lib/events.ts';
 import { toIcs } from '../src/lib/ics.ts';
 import { jadwalKemenag } from '../src/lib/jadwal-kemenag.ts';
 import { calculate, prayerTimes, skyAt } from '../src/lib/prayer.ts';
-import { createSchedule, statusOf, whenLabel } from '../src/lib/schedule.ts';
+import { createSchedule, related, statusOf, whenLabel } from '../src/lib/schedule.ts';
 import * as t from '../src/lib/time.ts';
 
 const hm = (v: string) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
@@ -94,6 +94,15 @@ describe('jadwal', () => {
 		expect(s.nextEvent('2027-03-11')).toMatchObject({ event: { id: 'halal-bi-halal' } });
 		expect(s.nextEvent('2027-04-05')).toBeNull();
 		expect(whenLabel(ev('tarhib'))).toBe('Ahad, 24 Januari 2027 atau Ahad, 31 Januari 2027');
+	});
+});
+
+describe('kegiatan sejenis', () => {
+	it('hanya jenis yang sama, tanpa dirinya sendiri, terdekat lalu urut tanggal', () => {
+		expect(related(events, ev('takjil')).map((e) => e.id)).toEqual(['zakat', 'baksos']);
+		expect(related(events, ev('itikaf'), 1).map((e) => e.id)).toEqual(['sanlat']);
+		expect(related(events, ev('tarhib'))).toHaveLength(3);
+		expect(related([ev('ied')], ev('ied'))).toEqual([]);
 	});
 });
 

@@ -84,6 +84,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 	position: absolute; width: 1px; height: 1px; overflow: hidden;
 	clip-path: inset(50%); white-space: nowrap;
 }
+/* Halaman warga (halaman utama dan detail kegiatan) */
+.ramadhan {
+	--judul: Georgia, 'Times New Roman', serif;
+	background: var(--kertas);
+	color: var(--tinta);
+	line-height: 1.6;
+}
+.ramadhan :is(h1, h2, h3) { word-spacing: normal; }
+.ramadhan :is(h2, h3) { letter-spacing: -.025em; }
+.ramadhan .tombol { border-radius: .55rem; }
+.pengumuman { padding: 0.7rem var(--tepi); background: var(--lampu); color: var(--malam); text-align: center; }
+
 /* Ruang untuk navigasi bawah di ponsel */
 @media (max-width: 959px) { body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); } }
 

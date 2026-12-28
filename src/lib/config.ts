@@ -8,6 +8,8 @@ export const site = {
 	mapQuery: 'Masjid Muniroh Abdullah Ar-Rukban 3 Orchid Green Park Sawangan Depok'
 };
 
+export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+
 /** Titik acuan tingkat kecamatan (Sawangan, Depok), bukan titik masjid. */
 export const coords = { lat: -6.4, lng: 106.77 };
 

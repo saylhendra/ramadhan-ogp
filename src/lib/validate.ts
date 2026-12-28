@@ -51,6 +51,7 @@ export function parseEvent(form: FormData): Result<EventInput> {
 		title: f.text('title', 80),
 		group: f.raw('group') as GroupKey,
 		summary: f.text('summary', 400),
+		detail: f.text('detail', 2000, false),
 		start,
 		end: f.date('end', false) || start,
 		altDate,

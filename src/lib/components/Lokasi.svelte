@@ -1,29 +1,10 @@
 <script lang="ts">
-	import { formatPhone, site, waLink } from '#lib/config.ts';
+	import { formatPhone, mapUrl, site, waLink } from '#lib/config.ts';
 	import type { Settings } from '#lib/content.ts';
+	import Bagikan from './Bagikan.svelte';
 	import Icon from './Icon.svelte';
 
 	let { settings }: { settings: Settings } = $props();
-	const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
-	let shared = $state('');
-
-	async function share() {
-		const url = location.origin + location.pathname;
-		if (navigator.share) {
-			try {
-				await navigator.share({ title: site.title, text: site.description, url });
-			} catch {
-				// Pengunjung menutup dialog berbagi.
-			}
-			return;
-		}
-		try {
-			await navigator.clipboard.writeText(url);
-			shared = 'Tautan tersalin. Tempel di grup WhatsApp warga.';
-		} catch {
-			shared = `Salin tautan ini: ${url}`;
-		}
-	}
 </script>
 
 <section class="bagian" id="lokasi">
@@ -35,12 +16,11 @@
 			<p class="catatan">Selama renovasi, kegiatan berlangsung di masjid sementara di dalam perumahan.</p>
 		</div>
 		<div class="aksi">
-			<a class="tombol" href={map} target="_blank" rel="noopener noreferrer"><Icon name="lokasi" />Buka di Google Maps</a>
+			<a class="tombol" href={mapUrl} target="_blank" rel="noopener noreferrer"><Icon name="lokasi" />Buka di Google Maps</a>
 			<a class="tombol garis" href={waLink(settings.phone, 'Assalamu’alaikum, saya ingin bertanya tentang kegiatan Ramadhan 1448 H.')} target="_blank" rel="noopener noreferrer">
 				<Icon name="pesan" /><span>WhatsApp sekretariat <span class="nw">{formatPhone(settings.phone)}</span></span>
 			</a>
-			<button type="button" class="tombol garis" onclick={share}><Icon name="bagikan" />Bagikan halaman ini</button>
-			<p aria-live="polite">{shared}</p>
+			<Bagikan title={site.title} text={site.description} label="Bagikan halaman ini" />
 		</div>
 	</div>
 </section>

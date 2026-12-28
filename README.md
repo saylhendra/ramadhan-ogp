@@ -4,6 +4,7 @@ Halaman informasi Ramadhan untuk warga Orchid Green Park dan Chiba Residence.
 SvelteKit 3, Svelte 5, TypeScript, PostgreSQL. Berjalan di Vercel, sama seperti masjidogp.or.id.
 
 - Halaman warga: `/`
+- Detail satu kegiatan: `/kegiatan/<id>`, bisa dibagikan langsung ke warga
 - Halaman admin: `/admin`, masuk dengan kode 6 angka yang dikirim ke email admin
 
 ## Menjalankan di komputer sendiri
@@ -48,6 +49,9 @@ npm run build
 7. Deploy ulang, buka `/admin`, lalu coba masuk.
 
 **Menambah atau mencabut admin:** ubah `ADMIN_EMAILS`, lalu deploy ulang. Admin yang dicabut langsung kehilangan akses.
+
+**Bila `db/schema.sql` berubah:** jalankan `npm run db:migrate` ke database Production sebelum deploy. Bila terbalik, halaman
+warga menampilkan jadwal cadangan tanpa nomor rekening sampai migrasi dijalankan.
 
 ## Yang perlu diketahui
 

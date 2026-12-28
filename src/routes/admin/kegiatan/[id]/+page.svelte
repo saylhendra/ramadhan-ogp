@@ -37,6 +37,7 @@
 		{#if errors.group}<p class="galat">{errors.group}</p>{/if}
 	</div>
 	<Isian name="summary" label="Penjelasan singkat" value={v.summary} error={errors.summary} rows={3} maxlength={400} required />
+	<Isian name="detail" label="Penjelasan lengkap" hint="Hanya tampil di halaman detail kegiatan. Misalnya susunan acara, pengisi, atau yang perlu dibawa. Baris baru ikut tampil." value={v.detail} error={errors.detail} rows={8} maxlength={2000} />
 
 	<div class="dua">
 		<Isian name="start" type="date" label="Tanggal mulai" value={v.start} error={errors.start} required />

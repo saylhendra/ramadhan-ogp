@@ -10,7 +10,7 @@ const CONFLICT =
 
 type Editable = Omit<StoredEvent, 'updatedAt' | 'updatedBy' | 'group'> & { group: string };
 const blank: Editable = {
-	id: '', title: '', group: '', summary: '', start: '', end: '', altDate: '', time: '', startTime: '', endTime: '',
+	id: '', title: '', group: '', summary: '', detail: '', start: '', end: '', altDate: '', time: '', startTime: '', endTime: '',
 	place: '', audience: '', pending: '', contactLabel: '', contactMessage: '', published: true, version: 0
 };
 

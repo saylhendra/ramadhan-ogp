@@ -51,16 +51,6 @@
 </div>
 
 <style>
-	.ramadhan {
-		--judul: Georgia, 'Times New Roman', serif;
-		background: var(--kertas);
-		color: var(--tinta);
-		line-height: 1.6;
-	}
-	.ramadhan :global(:is(h1,h2,h3)) { word-spacing: normal; }
-	.ramadhan :global(:is(h2,h3)) { letter-spacing: -.025em; }
-	.ramadhan :global(.tombol) { border-radius: .55rem; }
 	main:focus { outline: none; }
-	.pengumuman { padding: 0.7rem var(--tepi); background: var(--lampu); color: var(--malam); text-align: center; }
 	.pratinjau { padding: 0.5rem 1rem; background: var(--tunda-bg); color: var(--tunda); text-align: center; font-weight: 600; }
 </style>
