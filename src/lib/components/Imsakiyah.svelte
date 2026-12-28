@@ -1,17 +1,20 @@
 <script lang="ts">
-	import { coords, ramadhan, site } from '#lib/config.ts';
+	import { coords } from '#lib/config.ts';
+	import type { Settings } from '#lib/content.ts';
 	import { LABEL, prayerTimes, type PrayerKey } from '#lib/prayer.ts';
-	import { dateOfDay } from '#lib/schedule.ts';
+	import type { Schedule } from '#lib/schedule.ts';
 	import { dayOfMonth, formatClock, monthShort, weekday, wibDate } from '#lib/time.ts';
 	import Icon from './Icon.svelte';
 
-	let { now }: { now: Date | null } = $props();
+	let { now, settings, schedule }: { now: Date | null; settings: Settings; schedule: Schedule } = $props();
 	const today = $derived(now ? wibDate(now) : null);
 	const keys = Object.keys(LABEL) as PrayerKey[];
-	const rows = Array.from({ length: ramadhan.days }, (_, i) => {
-		const date = dateOfDay(i + 1);
-		return { n: i + 1, date, times: prayerTimes(date, coords.lat, coords.lng) };
-	});
+	const rows = $derived(
+		Array.from({ length: schedule.days }, (_, i) => {
+			const date = schedule.dateOfDay(i + 1);
+			return { n: i + 1, date, times: prayerTimes(date, coords.lat, coords.lng) };
+		})
+	);
 </script>
 
 <section class="bagian" id="imsakiyah">
@@ -20,7 +23,8 @@
 			<div>
 				<h2>Jadwal imsakiyah 1448 H, Depok</h2>
 				<p class="pengantar">
-					Jadwal Kemenag RI untuk Kota Depok, dalam WIB. Tanggal 1 Ramadhan menunggu sidang isbat.
+					Jadwal Kemenag RI untuk Kota Depok, dalam WIB.
+					{#if !settings.ramadhan.isbatConfirmed}Tanggal 1 Ramadhan menunggu sidang isbat.{/if}
 					Bila berbeda dengan pengumuman masjid, ikuti pengumuman masjid.
 				</p>
 			</div>
@@ -51,7 +55,7 @@
 			</table>
 		</div>
 		<p class="kecil jangan-cetak">Di layar kecil hanya tampil waktu utama. Waktu lengkap ada pada lampu harian dan versi cetak.</p>
-		<p class="hanya-cetak">{site.theme}. {site.mosque}, {site.address}</p>
+		<p class="hanya-cetak">{settings.theme}. {settings.mosque}, {settings.address}</p>
 	</div>
 </section>
 
@@ -69,7 +73,7 @@
 	tbody th b { min-width: 1.6rem; font-family: var(--judul); font-size: 1.35rem; }
 	tbody th span { white-space: nowrap; font-size: 0.84rem; color: var(--tinta-2); }
 	td.imsak, td.maghrib { font-weight: 700; }
-	tbody tr:nth-child(even) { background: #f8f7fc; }
+	tbody tr:nth-child(even) { background: #f6f7ef; }
 	tbody tr.kini { background: var(--lampu); }
 	tbody tr.kini span { color: var(--malam); }
 	.kecil { margin-top: 0.7rem; font-size: 0.95rem; color: var(--tinta-2); }

@@ -9,8 +9,13 @@
 	import Kegiatan from '#lib/components/Kegiatan.svelte';
 	import Lampu from '#lib/components/Lampu.svelte';
 	import Lokasi from '#lib/components/Lokasi.svelte';
+	import { createSchedule } from '#lib/schedule.ts';
 
-	/** null saat prerender: isi yang bergantung waktu baru muncul di perangkat pengunjung. */
+	let { data } = $props();
+	const settings = $derived(data.content.settings);
+	const schedule = $derived(createSchedule(data.content));
+
+	/** null di server: halaman disimpan di cache, jadi isi yang bergantung waktu baru muncul di perangkat pengunjung. */
 	let now = $state<Date | null>(null);
 	let preview = $state(false);
 
@@ -34,30 +39,49 @@
 	<meta property="og:locale" content="id_ID" />
 	<meta property="og:title" content={site.title} />
 	<meta property="og:description" content={site.description} />
-	{#if site.url}
-		<link rel="canonical" href={site.url + '/'} />
+	<link rel="canonical" href={site.url + '/'} />
 		<meta property="og:url" content={site.url + '/'} />
-		<meta property="og:image" content={site.url + '/foto/gerbang.webp'} />
-	{/if}
+		<meta property="og:image" content={site.url + '/berbagi.jpg'} />
 </svelte:head>
 
+<div class="ramadhan">
 {#if preview}<p class="pratinjau jangan-cetak">Mode pratinjau: tanggal di halaman ini bukan waktu sebenarnya.</p>{/if}
 <Header />
+{#if settings.notice}<p class="pengumuman jangan-cetak"><strong>Pengumuman:</strong> {settings.notice}</p>{/if}
 <main id="isi" tabindex="-1">
 	<div class="jangan-cetak">
-		<Hero {now} />
-		<Lampu {now} />
-		<Kegiatan {now} />
+		<Hero {now} {settings} {schedule} />
+		<Lampu {now} {schedule} />
+		<Kegiatan {now} events={data.content.events} phone={settings.phone} />
 	</div>
-	<Imsakiyah {now} />
+	<Imsakiyah {now} {settings} {schedule} />
 	<div class="jangan-cetak">
-		<Infak />
+		<Infak {settings} />
 		<Galeri />
-		<Lokasi />
+		<Lokasi {settings} />
 	</div>
 </main>
+</div>
 
 <style>
+	.ramadhan {
+		--malam: #133f34;
+		--malam-2: #205246;
+		--tinta: #173e33;
+		--tinta-2: #4c6057;
+		--kertas: #f7f6ee;
+		--garis: #d8d9c9;
+		--tautan: #235d49;
+		--lampu: #efd198;
+		--judul: Georgia, 'Times New Roman', serif;
+		background: var(--kertas);
+		color: var(--tinta);
+		line-height: 1.6;
+	}
+	.ramadhan :global(:is(h1,h2,h3)) { word-spacing: normal; }
+	.ramadhan :global(:is(h2,h3)) { letter-spacing: -.025em; }
+	.ramadhan :global(.tombol) { border-radius: .55rem; }
 	main:focus { outline: none; }
+	.pengumuman { padding: 0.7rem var(--tepi); background: var(--lampu); color: var(--malam); text-align: center; }
 	.pratinjau { padding: 0.5rem 1rem; background: var(--tunda-bg); color: var(--tunda); text-align: center; font-weight: 600; }
 </style>

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { waLink } from '#lib/config.ts';
-	import { events, groups, type GroupKey, type RamadhanEvent } from '#lib/events.ts';
+	import { groups, type GroupKey, type RamadhanEvent } from '#lib/events.ts';
 	import { toIcs } from '#lib/ics.ts';
 	import { statusOf, whenLabel, type Status } from '#lib/schedule.ts';
 	import { dayOfMonth, monthShort, wibDate } from '#lib/time.ts';
 	import { ui } from '#lib/ui.svelte.ts';
 	import Icon from './Icon.svelte';
 
-	let { now }: { now: Date | null } = $props();
+	let { now, events, phone }: { now: Date | null; events: RamadhanEvent[]; phone: string } = $props();
 
 	const today = $derived(now ? wibDate(now) : null);
 	const filters: [GroupKey | 'semua', string][] = [
@@ -58,8 +58,8 @@
 					<div class="tgl" aria-hidden="true">
 						<strong>{dayOfMonth(e.start)}</strong>
 						<span>{monthShort(e.start)}</span>
-						{#if e.options}
-							<small>atau {dayOfMonth(e.options[1])} {monthShort(e.options[1])}</small>
+						{#if e.altDate}
+							<small>atau {dayOfMonth(e.altDate)} {monthShort(e.altDate)}</small>
 						{:else if e.end !== e.start}
 							<small>s.d. {dayOfMonth(e.end)} {monthShort(e.end)}</small>
 						{/if}
@@ -74,16 +74,16 @@
 							<li><Icon name="warga" /><span>{e.audience}</span></li>
 						</ul>
 						{#if e.pending && status !== 'selesai'}<p class="tunda">{e.pending}</p>{/if}
-						{#if status !== 'selesai' && (!e.options || e.contact)}
+						{#if status !== 'selesai' && (!e.altDate || e.contactLabel)}
 							<div class="aksi">
-								{#if !e.options}
+								{#if !e.altDate}
 									<button type="button" class="tombol garis" onclick={() => saveToCalendar(e)}>
 										<Icon name="kegiatan" />Simpan ke kalender<span class="sr">: {e.title}</span>
 									</button>
 								{/if}
-								{#if e.contact}
-									<a class="tombol garis" href={waLink(e.contact.message)} target="_blank" rel="noopener noreferrer">
-										<Icon name="pesan" />{e.contact.label}
+								{#if e.contactLabel}
+									<a class="tombol garis" href={waLink(phone, e.contactMessage)} target="_blank" rel="noopener noreferrer">
+										<Icon name="pesan" />{e.contactLabel}
 									</a>
 								{/if}
 							</div>
@@ -101,13 +101,13 @@
 		min-height: 2.8rem; padding: 0.4rem 1rem; border: 2px solid var(--tautan); border-radius: 0.8rem;
 		background: var(--putih); color: var(--tautan); font-weight: 650;
 	}
-	.saring button:hover { background: #e6e6f6; }
+	.saring button:hover { background: #e5ecdf; }
 	.saring button[aria-pressed='true'] { background: var(--tautan); color: #fff; }
 
 	.daftar { display: grid; gap: 1rem; align-items: start; }
 	.daftar > li {
 		display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; padding: 1.1rem; border-radius: 1.1rem;
-		background: var(--putih); scroll-margin-top: 5.5rem;
+		border: 1px solid var(--garis); background: var(--putih); scroll-margin-top: 5.5rem;
 	}
 	.daftar > li:target { outline: 3px solid var(--lampu); }
 	.daftar > li.hari-ini, .daftar > li.berlangsung { box-shadow: inset 0 0 0 3px var(--lampu); }
@@ -121,6 +121,7 @@
 	.tgl span { font-weight: 650; }
 	.tgl small { margin-top: 0.25rem; font-size: 0.8rem; }
 	.rinci { min-width: 0; }
+	.rinci p { white-space: pre-line; }
 	h3 { font-size: 1.35rem; }
 	.status { display: inline-block; margin: 0.3rem 0; padding: 0.05rem 0.6rem; border-radius: 0.4rem; background: var(--lampu); color: var(--malam); font-size: 0.9rem; font-weight: 650; }
 	.selesai .status { background: #e2e1ee; color: var(--tinta-2); }

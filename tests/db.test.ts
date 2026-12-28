@@ -78,7 +78,8 @@ describe('masuk dengan kode', () => {
 	const sent: { email: string; code: string }[] = [];
 	const make = (admins = [A]) =>
 		createAuth({ sql, secret: 'x'.repeat(40), admins, send: async (email, code) => void sent.push({ email, code }) });
-	const auth = make();
+	let auth: ReturnType<typeof createAuth>;
+	beforeAll(() => void (auth = make()));
 	const ask = async (email = A, ip = '1.1.1.1') => {
 		const r = await auth.requestCode(email, ip);
 		if ('error' in r) throw new Error(r.error);

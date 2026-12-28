@@ -30,7 +30,7 @@
 
 <a class="lompat" href="#isi">Langsung ke isi</a>
 
-<header class="gelap jangan-cetak">
+<header class="jangan-cetak">
 	<div class="lebar">
 		<a class="merek" href="#atas">
 			<img src={asset('logo-dkm.png')} alt="" width="48" height="48" />
@@ -59,22 +59,22 @@
 		transform: translateY(-200%);
 	}
 	.lompat:focus { transform: none; }
-	header { background: var(--malam); color: #fff; }
-	header .lebar { display: flex; align-items: center; gap: min(1rem, 3vw); min-height: 4rem; padding-block: 0.4rem; }
+	header { background: #faf8ef; color: var(--tinta); border-bottom: 1px solid var(--garis); }
+	header .lebar { display: flex; align-items: center; gap: min(1rem, 3vw); min-height: 4.2rem; padding-block: 0.4rem; }
 	.merek {
 		display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: inherit; text-decoration: none;
-		font-family: var(--judul); font-weight: 500; font-size: min(1.05rem, 5vw); line-height: 1.15; word-spacing: 0.12em; min-width: 0;
+		font-family: var(--judul); font-weight: 600; font-size: min(1.05rem, 5vw); line-height: 1.15; word-spacing: normal; min-width: 0;
 	}
 	.merek img { width: min(2.6rem, 13vw); height: auto; border-radius: 50%; background: #fff; }
 	.nw { white-space: nowrap; }
 	.atas { display: none; }
 	.teks {
 		display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.3rem min(0.8rem, 3vw); flex: none; width: min-content; overflow-wrap: normal;
-		background: transparent; border: 1.5px solid rgb(255 255 255 / 0.45); border-radius: 0.7rem;
+		background: transparent; border: 1px solid #abb8a8; border-radius: 0.7rem;
 		font-size: min(0.88rem, 4.2vw); font-weight: 600; line-height: 1.1; text-align: left;
 	}
-	.teks span { font-family: var(--judul); font-size: 1.15rem; color: var(--lampu); }
-	.teks:hover { background: rgb(255 255 255 / 0.1); }
+	.teks span { font-family: var(--judul); font-size: 1.15rem; color: var(--tautan); }
+	.teks:hover { background: #e7eddf; }
 	.bawah {
 		position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr);
 		padding-bottom: env(safe-area-inset-bottom); background: var(--malam); border-top: 1px solid rgb(255 255 255 / 0.18);
@@ -89,7 +89,7 @@
 		header { position: sticky; top: 0; z-index: 20; }
 		.bawah { display: none; }
 		.atas { display: flex; gap: 0.1rem; }
-		.atas a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border-radius: 0.6rem; color: #fff; text-decoration: none; font-weight: 600; }
-		.atas a:hover { background: rgb(255 255 255 / 0.12); }
+		.atas a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border-radius: 0.6rem; color: var(--tinta); text-decoration: none; font-weight: 600; }
+		.atas a:hover { background: #e7eddf; }
 	}
 </style>

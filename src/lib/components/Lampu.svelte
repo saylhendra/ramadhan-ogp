@@ -1,24 +1,26 @@
 <script lang="ts">
-	import { coords, ramadhan } from '#lib/config.ts';
+	import { coords } from '#lib/config.ts';
 	import { LABEL, prayerTimes, type PrayerKey } from '#lib/prayer.ts';
-	import { dateOfDay, eventsOn, isRoutine, ramadhanDay, startsOn } from '#lib/schedule.ts';
+	import type { Schedule } from '#lib/schedule.ts';
 	import { dayOfMonth, formatClock, formatDate, monthShort, wibDate } from '#lib/time.ts';
 	import { ui } from '#lib/ui.svelte.ts';
 
-	let { now }: { now: Date | null } = $props();
+	let { now, schedule }: { now: Date | null; schedule: Schedule } = $props();
 
-	const days = Array.from({ length: ramadhan.days }, (_, i) => {
-		const date = dateOfDay(i + 1);
-		return { n: i + 1, date, special: startsOn(date) };
-	});
+	const days = $derived(
+		Array.from({ length: schedule.days }, (_, i) => {
+			const date = schedule.dateOfDay(i + 1);
+			return { n: i + 1, date, special: schedule.startsOn(date) };
+		})
+	);
 	const today = $derived(now ? wibDate(now) : null);
-	const todayN = $derived(today ? ramadhanDay(today) : null);
+	const todayN = $derived(today ? schedule.ramadhanDay(today) : null);
 
 	let picked = $state<number | null>(null);
 	const selected = $derived(picked ?? todayN ?? 1);
-	const date = $derived(dateOfDay(selected));
+	const date = $derived(schedule.dateOfDay(selected));
 	const times = $derived(prayerTimes(date, coords.lat, coords.lng));
-	const list = $derived(eventsOn(date));
+	const list = $derived(schedule.eventsOn(date));
 	const keys = Object.keys(LABEL) as PrayerKey[];
 </script>
 
@@ -48,6 +50,16 @@
 		</ol>
 		<p class="ket"><i>★</i> ada acara khusus yang dimulai hari itu</p>
 
+		<div class="navigasi" id="jadwal-harian" tabindex="-1">
+			<label for="pilih-hari">Jadwal harian</label>
+			<div class="kendali">
+				<button type="button" aria-label="Hari sebelumnya" disabled={selected <= 1} onclick={() => (picked = selected - 1)}>←</button>
+				<select id="pilih-hari" value={selected} onchange={(e) => (picked = Number(e.currentTarget.value))}>
+					{#each days as d (d.n)}<option value={d.n}>Hari ke-{d.n} · {dayOfMonth(d.date)} {monthShort(d.date)}</option>{/each}
+				</select>
+				<button type="button" aria-label="Hari berikutnya" disabled={selected >= schedule.days} onclick={() => (picked = selected + 1)}>→</button>
+			</div>
+		</div>
 		<div class="panel" aria-live="polite">
 			<div>
 				<h3><span class="nw">Hari ke-{selected}</span>{selected === todayN ? ' (hari ini)' : ''}</h3>
@@ -65,10 +77,12 @@
 				<h3>Kegiatan</h3>
 				<ul>
 					{#each list as e (e.id)}
-						<li class={{ khusus: !isRoutine(e) }}>
+						<li class={{ khusus: !schedule.isRoutine(e) }}>
 							<a href="#acara-{e.id}" onclick={() => (ui.group = 'semua')}>{e.title}</a>
 							<span>{e.time}</span>
 						</li>
+					{:else}
+						<li>Belum ada kegiatan pada hari ini.</li>
 					{/each}
 				</ul>
 			</div>
@@ -118,6 +132,13 @@
 	.untai i { margin-left: 0.1rem; }
 	.ket { margin-top: 1.8rem; font-size: 0.95rem; color: #d5d6ee; }
 
+	.navigasi { scroll-margin-top: 5rem; margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+	.navigasi label { font: 600 1.55rem var(--judul); }
+	.kendali { display: flex; align-items: stretch; gap: .25rem; max-width: 100%; }
+	.kendali button, .kendali select { min-height: 2.65rem; color: white; background: var(--malam-2); border: 1px solid #819b8c; border-radius: .5rem; font: inherit; }
+	.kendali select { min-width: 0; padding-inline: .35rem; }
+	.kendali button { width: 2.65rem; }
+	.kendali button:disabled { opacity: .5; cursor: default; }
 	.panel { display: grid; gap: 1.6rem 3rem; margin-top: 1rem; padding: clamp(1.1rem, 3vw, 2rem); border-radius: 1.2rem; background: var(--malam-2); }
 	h3 { font-size: 1.4rem; }
 	.nw { white-space: nowrap; }

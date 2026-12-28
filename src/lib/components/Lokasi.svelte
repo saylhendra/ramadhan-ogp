@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { site, waLink } from '#lib/config.ts';
+	import { formatPhone, site, waLink } from '#lib/config.ts';
+	import type { Settings } from '#lib/content.ts';
 	import Icon from './Icon.svelte';
 
+	let { settings }: { settings: Settings } = $props();
 	const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 	let shared = $state('');
 
@@ -28,14 +30,14 @@
 	<div class="lebar tata">
 		<div>
 			<h2>Lokasi dan kontak</h2>
-			<p class="nama">{site.mosque}</p>
-			<p>{site.address}</p>
+			<p class="nama">{settings.mosque}</p>
+			<p>{settings.address}</p>
 			<p class="catatan">Selama renovasi, kegiatan berlangsung di masjid sementara di dalam perumahan.</p>
 		</div>
 		<div class="aksi">
 			<a class="tombol" href={map} target="_blank" rel="noopener noreferrer"><Icon name="lokasi" />Buka di Google Maps</a>
-			<a class="tombol garis" href={waLink('Assalamu’alaikum, saya ingin bertanya tentang kegiatan Ramadhan 1448 H.')} target="_blank" rel="noopener noreferrer">
-				<Icon name="pesan" /><span>WhatsApp sekretariat <span class="nw">{site.phoneDisplay}</span></span>
+			<a class="tombol garis" href={waLink(settings.phone, 'Assalamu’alaikum, saya ingin bertanya tentang kegiatan Ramadhan 1448 H.')} target="_blank" rel="noopener noreferrer">
+				<Icon name="pesan" /><span>WhatsApp sekretariat <span class="nw">{formatPhone(settings.phone)}</span></span>
 			</a>
 			<button type="button" class="tombol garis" onclick={share}><Icon name="bagikan" />Bagikan halaman ini</button>
 			<p aria-live="polite">{shared}</p>
@@ -45,7 +47,7 @@
 
 <footer class="gelap jangan-cetak">
 	<div class="lebar">
-		<p>DKM {site.mosque}</p>
+		<p>DKM {settings.mosque}</p>
 		<p><a href={site.mosqueUrl} target="_blank" rel="noopener noreferrer">Kunjungi situs masjid</a></p>
 	</div>
 </footer>
