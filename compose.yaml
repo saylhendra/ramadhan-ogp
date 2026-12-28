@@ -1,0 +1,10 @@
+# Database untuk pengembangan dan pengujian di komputer sendiri. Bukan untuk produksi.
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ramadhan
+      POSTGRES_PASSWORD: hanya-untuk-lokal
+      POSTGRES_DB: ramadhan
+    ports: ['127.0.0.1:5433:5432']
+    tmpfs: /var/lib/postgresql/data
