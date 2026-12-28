@@ -11,7 +11,6 @@
 </script>
 
 <svelte:head>
-	<title>Admin Ramadhan OGP & Chiba</title>
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

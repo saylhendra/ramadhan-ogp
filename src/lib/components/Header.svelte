@@ -30,7 +30,7 @@
 
 <a class="lompat" href="#isi">Langsung ke isi</a>
 
-<header class="jangan-cetak">
+<header class="gelap jangan-cetak">
 	<div class="lebar">
 		<a class="merek" href="#atas">
 			<img src={asset('logo-dkm.png')} alt="" width="48" height="48" />
@@ -59,7 +59,7 @@
 		transform: translateY(-200%);
 	}
 	.lompat:focus { transform: none; }
-	header { background: #faf8ef; color: var(--tinta); border-bottom: 1px solid var(--garis); }
+	header { background: var(--malam); color: #fff9eb; border-bottom: 1px solid #393950; }
 	header .lebar { display: flex; align-items: center; gap: min(1rem, 3vw); min-height: 4.2rem; padding-block: 0.4rem; }
 	.merek {
 		display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: inherit; text-decoration: none;
@@ -70,11 +70,11 @@
 	.atas { display: none; }
 	.teks {
 		display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.3rem min(0.8rem, 3vw); flex: none; width: min-content; overflow-wrap: normal;
-		background: transparent; border: 1px solid #abb8a8; border-radius: 0.7rem;
+		background: transparent; border: 1px solid #71718e; border-radius: 0.7rem;
 		font-size: min(0.88rem, 4.2vw); font-weight: 600; line-height: 1.1; text-align: left;
 	}
-	.teks span { font-family: var(--judul); font-size: 1.15rem; color: var(--tautan); }
-	.teks:hover { background: #e7eddf; }
+	.teks span { font-family: var(--judul); font-size: 1.15rem; color: #f2d397; }
+	.teks:hover { background: #30304d; }
 	.bawah {
 		position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr);
 		padding-bottom: env(safe-area-inset-bottom); background: var(--malam); border-top: 1px solid rgb(255 255 255 / 0.18);
@@ -89,7 +89,7 @@
 		header { position: sticky; top: 0; z-index: 20; }
 		.bawah { display: none; }
 		.atas { display: flex; gap: 0.1rem; }
-		.atas a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border-radius: 0.6rem; color: var(--tinta); text-decoration: none; font-weight: 600; }
-		.atas a:hover { background: #e7eddf; }
+		.atas a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border-radius: 0.6rem; color: inherit; text-decoration: none; font-weight: 600; }
+		.atas a:hover { background: #30304d; }
 	}
 </style>

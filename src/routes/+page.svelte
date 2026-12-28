@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { site } from '#lib/config.ts';
 	import Galeri from '#lib/components/Galeri.svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
@@ -32,18 +31,6 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{site.title}</title>
-	<meta name="description" content={site.description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:locale" content="id_ID" />
-	<meta property="og:title" content={site.title} />
-	<meta property="og:description" content={site.description} />
-	<link rel="canonical" href={site.url + '/'} />
-		<meta property="og:url" content={site.url + '/'} />
-		<meta property="og:image" content={site.url + '/berbagi.jpg'} />
-</svelte:head>
-
 <div class="ramadhan">
 {#if preview}<p class="pratinjau jangan-cetak">Mode pratinjau: tanggal di halaman ini bukan waktu sebenarnya.</p>{/if}
 <Header />
@@ -65,14 +52,6 @@
 
 <style>
 	.ramadhan {
-		--malam: #133f34;
-		--malam-2: #205246;
-		--tinta: #173e33;
-		--tinta-2: #4c6057;
-		--kertas: #f7f6ee;
-		--garis: #d8d9c9;
-		--tautan: #235d49;
-		--lampu: #efd198;
 		--judul: Georgia, 'Times New Roman', serif;
 		background: var(--kertas);
 		color: var(--tinta);
