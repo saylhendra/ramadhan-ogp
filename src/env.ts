@@ -6,8 +6,7 @@ const optional = (v: string | undefined) => v?.trim() || undefined;
  * Semuanya opsional saat start, supaya halaman warga tetap tampil bila admin belum disiapkan.
  * Halaman admin menolak masuk sampai semuanya terisi.
  */
-export const variables = defineEnvVars({
-	
+export const variables = defineEnvVars({	
 	DATABASE_URL: { schema: optional, description: 'Alamat PostgreSQL' },
 	AUTH_SECRET: {
 		description: 'Kunci HMAC untuk kode masuk dan sesi, minimal 32 karakter',
