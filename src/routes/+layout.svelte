@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { site } from '#lib/config.ts';
+	import type { RamadhanEvent } from '#lib/events.ts';
+	import { whenLabel } from '#lib/schedule.ts';
 	import '../app.css';
 
 	let { children } = $props();
@@ -15,6 +17,10 @@
 			};
 		}
 		switch (page.route.id) {
+			case '/kegiatan/[id]': {
+				const e = page.data.event as RamadhanEvent;
+				return { title: e.title, description: `${whenLabel(e)}. ${e.time}. ${e.summary}` };
+			}
 			case '/admin/masuk':
 				return { title: 'Masuk panitia', description: 'Halaman masuk panitia Ramadhan OGP dan Chiba.' };
 			case '/admin':

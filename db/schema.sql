@@ -22,6 +22,8 @@ create table if not exists events (
 	check (end_date >= start_date),
 	check (alt_date is null or (alt_date > start_date and end_date = start_date))
 );
+-- Ditambahkan belakangan; database lama mendapat kolom ini saat migrasi dijalankan ulang.
+alter table events add column if not exists detail text not null default '';
 
 -- Satu baris: pengaturan umum situs.
 create table if not exists settings (

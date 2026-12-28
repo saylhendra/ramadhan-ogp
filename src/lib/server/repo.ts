@@ -23,7 +23,7 @@ export interface HistoryRow {
 export type SaveResult = 'ok' | 'bentrok';
 
 const columns = (sql: Sql | TransactionSql) => sql`
-	id, title, grp as "group", summary, start_date::text as start, end_date::text as end,
+	id, title, grp as "group", summary, detail, start_date::text as start, end_date::text as end,
 	coalesce(alt_date::text, '') as "altDate", time_text as time, start_time as "startTime",
 	end_time as "endTime", place, audience, pending, contact_label as "contactLabel",
 	contact_message as "contactMessage", published, version, updated_at as "updatedAt",
@@ -33,6 +33,7 @@ const toRow = (e: EventInput) => ({
 	title: e.title,
 	grp: e.group,
 	summary: e.summary,
+	detail: e.detail,
 	start_date: e.start,
 	end_date: e.end,
 	alt_date: e.altDate || null,

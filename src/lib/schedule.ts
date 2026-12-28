@@ -5,6 +5,14 @@ import { addDays, diffDays, formatDate, formatRange, type IsoDate } from './time
 export type Phase = 'pra' | 'ramadhan' | 'syawal' | 'selesai';
 export type Status = 'mendatang' | 'hari-ini' | 'berlangsung' | 'selesai';
 
+/** '' = tidak perlu penanda. */
+export const statusText: Record<Status, string> = {
+	mendatang: '',
+	'hari-ini': 'Hari ini',
+	berlangsung: 'Sedang berlangsung',
+	selesai: 'Sudah selesai'
+};
+
 export const lastDate = (e: RamadhanEvent): IsoDate => e.altDate || e.end;
 
 export const occursOn = (e: RamadhanEvent, date: IsoDate): boolean =>
@@ -18,6 +26,14 @@ export function statusOf(e: RamadhanEvent, date: IsoDate): Status {
 
 export const whenLabel = (e: RamadhanEvent): string =>
 	e.altDate ? `${formatDate(e.start)} atau ${formatDate(e.altDate)}` : formatRange(e.start, e.end);
+
+/** Kegiatan sejenis dengan tanggal terdekat, urut tanggal. */
+export const related = (events: RamadhanEvent[], e: RamadhanEvent, max = 3): RamadhanEvent[] =>
+	events
+		.filter((o) => o.group === e.group && o.id !== e.id)
+		.sort((a, b) => Math.abs(diffDays(e.start, a.start)) - Math.abs(diffDays(e.start, b.start)))
+		.slice(0, max)
+		.sort((a, b) => a.start.localeCompare(b.start));
 
 export type Schedule = ReturnType<typeof createSchedule>;
 

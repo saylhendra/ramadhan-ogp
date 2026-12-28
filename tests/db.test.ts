@@ -37,6 +37,13 @@ describe('data awal', () => {
 		expect(await migrate(sql)).toBe(false);
 		expect(await repo.listEvents(sql)).toHaveLength(13);
 	});
+	it('database lama mendapat kolom penjelasan lengkap tanpa kehilangan isi', async () => {
+		await sql`alter table events drop column detail`;
+		expect(await migrate(sql)).toBe(false);
+		const { events } = await repo.getContent(sql);
+		expect(events).toHaveLength(13);
+		expect(events.every((e) => e.detail === '')).toBe(true);
+	});
 	it('halaman warga tidak menerima email admin', async () => {
 		expect(Object.keys((await repo.getContent(sql)).events[0])).not.toContain('updatedBy');
 	});
@@ -44,14 +51,14 @@ describe('data awal', () => {
 
 describe('mengelola kegiatan', () => {
 	const input: EventInput = {
-		title: 'Buka Bersama', group: 'berbagi', summary: 's', start: '2027-02-21', end: '2027-02-21', altDate: '', time: 't',
+		title: 'Buka Bersama', group: 'berbagi', summary: 's', detail: '', start: '2027-02-21', end: '2027-02-21', altDate: '', time: 't',
 		startTime: '17:30', endTime: '', place: 'p', audience: 'a', pending: '', contactLabel: '', contactMessage: '', published: false
 	};
 	it('tambah, sembunyi, ubah, bentrok, hapus, dan riwayat', async () => {
 		const id = await repo.createEvent(sql, A, input);
 		expect((await repo.getContent(sql)).events.some((e) => e.id === id)).toBe(false);
-		expect(await repo.updateEvent(sql, A, id, 1, { ...input, published: true, place: "'); drop table events;--" })).toBe('ok');
-		expect((await repo.getContent(sql)).events.find((e) => e.id === id)?.place).toBe("'); drop table events;--");
+		expect(await repo.updateEvent(sql, A, id, 1, { ...input, published: true, detail: 'a\nb', place: "'); drop table events;--" })).toBe('ok');
+		expect((await repo.getContent(sql)).events.find((e) => e.id === id)).toMatchObject({ detail: 'a\nb', place: "'); drop table events;--" });
 		expect(await repo.updateEvent(sql, 'admin.dua@example.com', id, 1, input)).toBe('bentrok');
 		expect(await repo.deleteEvent(sql, A, id, 1)).toBe('bentrok');
 		expect(await repo.deleteEvent(sql, A, id, 2)).toBe('ok');

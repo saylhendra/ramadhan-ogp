@@ -14,6 +14,8 @@ export interface RamadhanEvent {
 	title: string;
 	group: GroupKey;
 	summary: string;
+	/** Penjelasan panjang, hanya tampil di halaman detail. */
+	detail: string;
 	start: IsoDate;
 	end: IsoDate;
 	/** Pilihan tanggal kedua bila tanggal belum diputuskan. */
@@ -34,7 +36,7 @@ export interface RamadhanEvent {
 const MASJID = 'Masjid sementara Muniroh Abdullah Ar-Rukban No. 3';
 const LAPANGAN = 'Masjid sementara dan lapangan Orchid Green Park';
 
-const kosong = { altDate: '', startTime: '', endTime: '', pending: '', contactLabel: '', contactMessage: '' } as const;
+const kosong = { detail: '', altDate: '', startTime: '', endTime: '', pending: '', contactLabel: '', contactMessage: '' } as const;
 
 /** Isi awal dari proposal. Setelah database terisi, perubahan dilakukan lewat halaman admin. */
 export const defaultEvents: RamadhanEvent[] = [

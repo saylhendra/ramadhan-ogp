@@ -15,7 +15,7 @@ export async function migrate(sql: Sql): Promise<boolean> {
 		if (!seeded.length) return false;
 		for (const e of defaultEvents)
 			await tx`insert into events ${tx({
-				id: e.id, title: e.title, grp: e.group, summary: e.summary, start_date: e.start, end_date: e.end,
+				id: e.id, title: e.title, grp: e.group, summary: e.summary, detail: e.detail, start_date: e.start, end_date: e.end,
 				alt_date: e.altDate || null, time_text: e.time, start_time: e.startTime, end_time: e.endTime,
 				place: e.place, audience: e.audience, pending: e.pending,
 				contact_label: e.contactLabel, contact_message: e.contactMessage

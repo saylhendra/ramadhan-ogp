@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { waLink } from '#lib/config.ts';
 	import { groups, type GroupKey, type RamadhanEvent } from '#lib/events.ts';
-	import { toIcs } from '#lib/ics.ts';
-	import { statusOf, whenLabel, type Status } from '#lib/schedule.ts';
+	import { statusOf, statusText, whenLabel } from '#lib/schedule.ts';
 	import { dayOfMonth, monthShort, wibDate } from '#lib/time.ts';
 	import { ui } from '#lib/ui.svelte.ts';
+	import AksiAcara from './AksiAcara.svelte';
 	import Icon from './Icon.svelte';
 
 	let { now, events, phone }: { now: Date | null; events: RamadhanEvent[]; phone: string } = $props();
@@ -20,29 +19,12 @@
 		const done = (e: RamadhanEvent) => today !== null && statusOf(e, today) === 'selesai';
 		return [...list.filter((e) => !done(e)), ...list.filter(done)];
 	});
-	const statusText: Record<Status, string> = {
-		mendatang: '',
-		'hari-ini': 'Hari ini',
-		berlangsung: 'Sedang berlangsung',
-		selesai: 'Sudah selesai'
-	};
-
-	function saveToCalendar(e: RamadhanEvent) {
-		const ics = toIcs(e, new Date());
-		if (!ics) return;
-		const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = `${e.id}-ramadhan-1448h.ics`;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(url), 10_000);
-	}
 </script>
 
 <section class="bagian" id="kegiatan">
 	<div class="lebar">
 		<h2>Kegiatan Ramadhan dan Idulfitri</h2>
-		<p class="pengantar">Pilih jenis kegiatan, lalu simpan tanggalnya ke kalender ponsel. Hal yang belum diputuskan panitia diberi tanda kuning.</p>
+		<p class="pengantar">Pilih jenis kegiatan, lalu buka detailnya atau simpan tanggalnya ke kalender ponsel. Hal yang belum diputuskan panitia diberi tanda kuning.</p>
 
 		<div class="saring" role="group" aria-label="Pilih jenis kegiatan">
 			{#each filters as [key, label] (key)}
@@ -74,20 +56,10 @@
 							<li><Icon name="warga" /><span>{e.audience}</span></li>
 						</ul>
 						{#if e.pending && status !== 'selesai'}<p class="tunda">{e.pending}</p>{/if}
-						{#if status !== 'selesai' && (!e.altDate || e.contactLabel)}
-							<div class="aksi">
-								{#if !e.altDate}
-									<button type="button" class="tombol garis" onclick={() => saveToCalendar(e)}>
-										<Icon name="kegiatan" />Simpan ke kalender<span class="sr">: {e.title}</span>
-									</button>
-								{/if}
-								{#if e.contactLabel}
-									<a class="tombol garis" href={waLink(phone, e.contactMessage)} target="_blank" rel="noopener noreferrer">
-										<Icon name="pesan" />{e.contactLabel}
-									</a>
-								{/if}
-							</div>
-						{/if}
+						<div class="aksi">
+							<a class="tombol" href="/kegiatan/{e.id}">Lihat detail<span class="sr">: {e.title}</span></a>
+							{#if status !== 'selesai'}<AksiAcara event={e} {phone} />{/if}
+						</div>
 					</div>
 				</li>
 			{/each}
@@ -130,7 +102,7 @@
 	.fakta li { display: grid; grid-template-columns: auto 1fr; gap: 0.55rem; color: var(--tinta-2); line-height: 1.4; }
 	.tunda { margin-top: 0.8rem; padding: 0.45rem 0.8rem; border-radius: 0.6rem; background: var(--tunda-bg); color: var(--tunda); font-weight: 550; line-height: 1.4; }
 	.aksi { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-	.aksi .tombol { font-size: 0.95rem; padding-inline: 0.9rem; }
+	.aksi :global(.tombol) { font-size: 0.95rem; padding-inline: 0.9rem; }
 	@media (max-width: 480px) { .daftar > li { grid-template-columns: 1fr; } .tgl { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.1rem 0.45rem; align-self: auto; justify-self: start; padding: 0.2rem 0.9rem; } .tgl small { margin: 0; font-size: 1rem; } }
 	@media (min-width: 960px) { .daftar { grid-template-columns: 1fr 1fr; } }
 </style>
